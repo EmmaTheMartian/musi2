@@ -1,0 +1,22 @@
+println("Hello, World!")
+
+# You can also pipe the string into the function:
+"Hello, Again!" -> println()
+
+if true do
+	println("asdf")
+end
+
+if true and true do
+	println("asdf")
+else
+	println("fdsa")
+end
+
+if true and true do
+	println("asdf")
+else if true and false do
+	println("alsdkfjsl")
+else if false and true do
+	println("fdsa")
+end

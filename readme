@@ -1,0 +1,45 @@
+
+musi
+====
+
+Docs: <./doc/>
+Getting Started: <./doc/getting-started.md>
+Embedding Guide: <./doc/embedding.md>
+
+from toki pona <https://tokipona.org>:
+> musi
+> noun: game, art
+> adjective: entertaining, artistic, amusing
+> verb: to amuse, to play, to have fun
+
+musi is an artistic scripting language designed to be
+easily embedded into projects and to create cohesive domain
+specific languages.
+
+musi is heavily inspired by Lua, with some ideas taken from
+other languages and concepts.
+
+artistic?
+---------
+
+  Yes! musi is intended to be a "canvas" language. It's
+  perfectly usable on its own, but it's also designed to
+  have a flexible syntax that's capable of being used for
+  clean DSLs and embedding without fuss.
+
+  musi can easily be tweaked and modified, including custom
+  keywords, operators, stdlib extensions, etc.
+
+installation
+------------
+
+  To install musi for CLI usage (i.e, general-purpose
+  scripting), you can run the following commands:
+
+  ```sh
+  git clone https://github.com/emmathemartian/musi
+  cd musi
+  # This task will compile in prod and make a symlink from
+  # $(pwd)/src/main to ~/.local/bin/musi
+  v build.vsh install
+  ```

@@ -1,0 +1,54 @@
+# Unlike many interpreted languages, musi supports macros:
+
+# This macro does nothing
+let noop = macro tokens do
+	return tokens
+end
+
+@noop(println('Hello, World!'))
+
+# This is a neat macro that returns the provided code as
+# their tokens. This macro is available in the stdlib in
+# the `macros` module.
+let quote = macro tokens do
+	let processed = [{kind='obracket'}]
+	tokens -> lists.each(fn it do
+		lists.append(processed, {kind='obrace'})
+		lists.append(processed, {kind='ident', value='kind'})
+		lists.append(processed, {kind='op_assign'})
+		lists.append(processed, {kind='string', value=it.kind})
+		lists.append(processed, {kind='ident', value='value'})
+		lists.append(processed, {kind='op_assign'})
+		lists.append(processed, {kind='string', value=it.value})
+		lists.append(processed, {kind='cbrace'})
+		lists.append(processed, {kind='comma'})
+	end)
+	processed -> lists.append({kind='cbracket'})
+	return processed
+end
+
+println(@quote(fn do return null end))
+
+# This macro creates a lambda function! This macro is also
+# available in the stdlib in the `macros` module.
+let lambda = macro tokens do
+	let processed = [{kind='kw_fn'}]
+
+	let found_pipe = false
+	tokens -> lists.ieach(fn index, token do
+		if token.kind == 'operator' and token.value == '->' do
+			found_pipe = true
+			lists.append(processed, {kind='kw_do'})
+			lists.append(processed, {kind='kw_return'})
+			return null
+		end
+		lists.append(processed, token)
+	end)
+
+	lists.append(processed, {kind='kw_end'})
+
+	return processed
+end
+
+let newuser = @lambda(name, age -> { name=name, age=age })
+println(newuser('Gandalf', 50000))

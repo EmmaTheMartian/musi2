@@ -1,0 +1,21 @@
+let gandalf = {
+	name = "Gandalf"
+	phrase = "You shall not pass!"
+	data = {
+		inventory = [
+			"Fancy Staff"
+		]
+	}
+	test = { a=1, b=2, c=3 }
+	"string-key" = "string-value"
+	cool_fn = fn it do return it end
+}
+
+return testing.context('syntax/tables', [
+	testing.test('name', gandalf.name == 'Gandalf', true),
+	testing.test('phrase', gandalf.phrase == 'You shall not pass!', true),
+	testing.test('data', gandalf.data == { inventory = [ "Fancy Staff" ] }, true),
+	testing.test('test', gandalf.test == { a = 1, b = 2, c = 3 }, true),
+	testing.test('string-key', gandalf.'string-key' == 'string-value', true),
+	testing.test('cool_fn', gandalf.cool_fn('test') == 'test', true)
+])

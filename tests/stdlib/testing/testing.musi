@@ -1,0 +1,4 @@
+return testing.context('stdlib/testing/testing', [
+	testing.test('true', true, true),
+	testing.test('false', false, false)
+])
